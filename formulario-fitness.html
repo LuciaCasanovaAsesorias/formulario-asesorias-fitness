@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrenamiento Personal — Contáctame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lime: #CCFF00;
+      --lime-dim: #AADD00;
+      --black: #0A0A0A;
+      --gray-dark: #141414;
+      --gray-mid: #1E1E1E;
+      --gray-rat: #3A3A3A;
+      --gray-border: #2A2A2A;
+      --white: #F5F5F5;
+      --white-dim: rgba(245,245,245,0.55);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 0 60px;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--gray-dark);
+      border-bottom: 1px solid var(--gray-border);
+      padding: 48px 32px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 260px; height: 260px;
+      background: var(--lime);
+      border-radius: 50%;
+      opacity: 0.05;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50px; left: 15%;
+      width: 160px; height: 160px;
+      background: var(--lime);
+      border-radius: 50%;
+      opacity: 0.04;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lime);
+      color: var(--black);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 12vw, 58px);
+      line-height: 0.93;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--lime);
+      display: block;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pillar-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(204,255,0,0.08);
+      border: 1px solid rgba(204,255,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .pillar-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1px;
+    }
+
+    .pillar-text span {
+      font-size: 12px;
+      color: var(--white-dim);
+    }
+
+    /* FORM */
+    .form-section {
+      padding: 32px;
+    }
+
+    .progress-bar {
+      background: var(--gray-border);
+      height: 3px;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--lime);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-border);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--white-dim);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .field label .req { color: var(--lime); margin-left: 2px; }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--gray-mid);
+      border: 1px solid var(--gray-border);
+      border-radius: 8px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--gray-rat); }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--lime);
+      background: #1A1A1A;
+    }
+
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23CCFF00' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .field select option { background: #1E1E1E; color: var(--white); }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.55;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 420px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gray-mid);
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      color: var(--white-dim);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .chip:hover { border-color: var(--lime); color: var(--lime); }
+
+    .chip.active {
+      background: rgba(204,255,0,0.1);
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .separator { height: 1px; background: var(--gray-border); margin: 28px 0; }
+
+    .urgency-box {
+      background: rgba(204,255,0,0.06);
+      border: 1px solid rgba(204,255,0,0.2);
+      border-radius: 8px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .urgency-box .icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .urgency-box p {
+      font-size: 13px;
+      color: var(--white-dim);
+      line-height: 1.55;
+    }
+
+    .urgency-box strong { color: var(--lime); }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--lime);
+      color: var(--black);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      border: none;
+      border-radius: 8px;
+      padding: 18px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.15s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .submit-btn:hover { background: var(--lime-dim); transform: translateY(-2px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .fine-print {
+      font-size: 11px;
+      color: var(--gray-rat);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .error-msg {
+      background: rgba(226,75,74,0.1);
+      border: 1px solid rgba(226,75,74,0.3);
+      border-radius: 8px;
+      color: #F09595;
+      font-size: 13px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* SUCCESS */
+    #success-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      padding: 60px 32px;
+      gap: 18px;
+    }
+
+    .success-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(204,255,0,0.1);
+      border: 2px solid var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    #success-view h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 44px;
+      letter-spacing: 0.03em;
+      color: var(--white);
+    }
+
+    #success-view p {
+      font-size: 15px;
+      color: var(--white-dim);
+      max-width: 320px;
+      line-height: 1.65;
+    }
+
+    .success-tag {
+      padding: 12px 22px;
+      background: rgba(204,255,0,0.08);
+      border: 1px solid rgba(204,255,0,0.2);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--lime);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- FORM VIEW -->
+  <div id="form-view">
+    <div class="hero">
+      <div class="badge">⚡ Plazas limitadas este mes</div>
+      <h1>¿LISTA PARA<span>EL CAMBIO?</span></h1>
+      <p>Deja de esperar el momento perfecto. Este formulario es tu primer paso real hacia el cuerpo y la energía que mereces.</p>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🏋️</div>
+          <div class="pillar-text">
+            <strong>Entrenamiento 100% personalizado</strong>
+            <span>Adaptado a tu cuerpo, tu ritmo y tu vida real</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🥗</div>
+          <div class="pillar-text">
+            <strong>Plan de nutrición sin restricciones absurdas</strong>
+            <span>Comer bien no significa pasar hambre</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">💬</div>
+          <div class="pillar-text">
+            <strong>Acompañamiento real y constante</strong>
+            <span>No te dejo sola en el proceso. Estoy contigo cada semana</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+      <div class="section-label">Tus datos de contacto</div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Nombre<span class="req">*</span></label>
+          <input type="text" id="nombre" placeholder="Ej: Laura" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Apellidos<span class="req">*</span></label>
+          <input type="text" id="apellidos" placeholder="Ej: García" oninput="updateProgress()">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Teléfono / WhatsApp<span class="req">*</span></label>
+          <input type="tel" id="tel" placeholder="+34 600 000 000" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Email<span class="req">*</span></label>
+          <input type="email" id="email" placeholder="tu@email.com" oninput="updateProgress()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Cómo prefieres que te contacte?</label>
+        <select id="contacto" onchange="updateProgress()">
+          <option value="">Selecciona una opción</option>
+          <option>WhatsApp</option>
+          <option>Llamada telefónica</option>
+          <option>Email</option>
+          <option>Instagram DM</option>
+          <option>Videollamada (Zoom / Meet)</option>
+        </select>
+      </div>
+
+      <div class="separator"></div>
+      <div class="section-label">Cuéntame sobre ti</div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Edad</label>
+          <input type="number" id="edad" placeholder="Ej: 28" min="16" max="80" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Género</label>
+          <select id="genero" onchange="updateProgress()">
+            <option value="">Selecciona</option>
+            <option>Mujer</option>
+            <option>Hombre</option>
+            <option>Prefiero no decirlo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Ciudad</label>
+          <input type="text" id="ciudad" placeholder="Ej: Madrid" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>¿Tienes experiencia previa?</label>
+          <select id="experiencia" onchange="updateProgress()">
+            <option value="">Selecciona</option>
+            <option>Nunca he entrenado</option>
+            <option>Soy principiante</option>
+            <option>Llevo 1-2 años</option>
+            <option>Llevo más de 2 años</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+      <div class="section-label">Tus objetivos</div>
+
+      <div class="field">
+        <label>¿Qué quieres conseguir?<span class="req">*</span> (puedes elegir varios)</label>
+        <div class="chip-group" id="objetivos">
+          <div class="chip" onclick="toggleChip(this)">🔥 Perder grasa</div>
+          <div class="chip" onclick="toggleChip(this)">💪 Ganar músculo</div>
+          <div class="chip" onclick="toggleChip(this)">🏃 Mejorar resistencia</div>
+          <div class="chip" onclick="toggleChip(this)">🥗 Mejorar alimentación</div>
+          <div class="chip" onclick="toggleChip(this)">❤️ Mejorar salud general</div>
+          <div class="chip" onclick="toggleChip(this)">🏆 Preparar competición</div>
+          <div class="chip" onclick="toggleChip(this)">😊 Bienestar y energía</div>
+          <div class="chip" onclick="toggleChip(this)">✨ Tonificar</div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Modalidad preferida</label>
+          <select id="modalidad" onchange="updateProgress()">
+            <option value="">Selecciona</option>
+            <option>Online (videollamada)</option>
+            <option>Presencial</option>
+            <option>Híbrido</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Días disponibles por semana</label>
+          <select id="dias" onchange="updateProgress()">
+            <option value="">Selecciona</option>
+            <option>2 días</option>
+            <option>3 días</option>
+            <option>4 días</option>
+            <option>5 días o más</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Tienes alguna lesión o condición médica que deba saber?</label>
+        <select id="lesion" onchange="updateProgress()">
+          <option value="">Selecciona</option>
+          <option>No, ninguna</option>
+          <option>Sí, lesión de rodilla</option>
+          <option>Sí, lesión de espalda</option>
+          <option>Sí, lesión de hombro</option>
+          <option>Sí, condición cardíaca</option>
+          <option>Sí, otra (lo indico abajo)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>¿Qué servicio te interesa?</label>
+        <select id="servicio" onchange="updateProgress()">
+          <option value="">Selecciona</option>
+          <option>Solo entrenamiento personal</option>
+          <option>Solo plan de nutrición</option>
+          <option>Pack completo: entrenamiento + dieta</option>
+          <option>No sé, necesito orientación</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Cuéntame tu situación — ¿qué llevas tiempo queriendo cambiar?</label>
+        <textarea id="mensaje" placeholder="Por ejemplo: llevo tiempo queriendo empezar pero no sé por dónde. Trabajo muchas horas y necesito algo que encaje en mi día a día..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="separator"></div>
+      <div class="section-label">Última pregunta</div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>¿Cuándo quieres empezar?</label>
+          <select id="inicio" onchange="updateProgress()">
+            <option value="">Selecciona</option>
+            <option>Cuanto antes</option>
+            <option>En las próximas 2 semanas</option>
+            <option>El próximo mes</option>
+            <option>Todavía estoy valorando</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>¿Cómo me encontraste?</label>
+          <select id="fuente" onchange="updateProgress()">
+            <option value="">Selecciona</option>
+            <option>Instagram</option>
+            <option>Recomendación de alguien</option>
+            <option>Google</option>
+            <option>TikTok</option>
+            <option>Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+
+      <div class="urgency-box">
+        <div class="icon">⏱️</div>
+        <p>Trabajo con un número <strong>muy reducido de clientes</strong> para garantizar atención totalmente personalizada. Te respondo en menos de 24h — y si hay plaza, empezamos cuando tú quieras.</p>
+      </div>
+
+      <div class="error-msg" id="error-msg">Por favor, rellena los campos obligatorios: nombre, teléfono y email.</div>
+
+      <button class="submit-btn" onclick="submitForm()">
+        ⚡ QUIERO EMPEZAR MI CAMBIO
+      </button>
+
+      <p class="fine-print">Al enviar este formulario aceptas que me ponga en contacto contigo.<br>Tus datos no serán compartidos con terceros.</p>
+    </div>
+  </div>
+
+  <!-- SUCCESS VIEW -->
+  <div id="success-view">
+    <div class="success-icon">✅</div>
+    <h2>¡RECIBIDO!</h2>
+    <p>Me pondré en contacto contigo en menos de 24h. El primer paso hacia tu transformación ya está dado.</p>
+    <div class="success-tag">Revisa tu WhatsApp y tu email 💚</div>
+  </div>
+
+</div>
+
+<script>
+  function toggleChip(el) {
+    el.classList.toggle('active');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const allInputs = document.querySelectorAll('input, select, textarea');
+    let total = 0, done = 0;
+    allInputs.forEach(el => {
+      if (el.id === 'edad') return;
+      total++;
+      if (el.value && el.value.trim()) done++;
+    });
+    const chips = document.querySelectorAll('#objetivos .chip.active');
+    if (chips.length > 0) done++;
+    const pct = Math.min(100, Math.round((done / (total + 1)) * 100));
+    document.getElementById('progress').style.width = pct + '%';
+  }
+
+  function submitForm() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const tel = document.getElementById('tel').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const errorEl = document.getElementById('error-msg');
+
+    if (!nombre || !tel || !email) {
+      errorEl.style.display = 'block';
+      errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    errorEl.style.display = 'none';
+    document.getElementById('form-view').style.display = 'none';
+    const sv = document.getElementById('success-view');
+    sv.style.display = 'flex';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
